@@ -48,10 +48,38 @@ const featured=jobs.slice(0,3).map((d,i)=>`
  ${art[i]}<div class="caption"><span>0${i+1}　/　${names[i]}</span><h3>${d[1]}</h3>
  ${i===0?'<p>'+t('我给自己做了个筛选岗位的工具。<br>它会给出匹配理由，最后由我决定投不投。','A tool I built for my own search.<br>It explains each match. I decide where to apply.')+'</p>':''}</div>
  <i aria-hidden="true">↗</i></a>`).join('')
-const archive=jobs.slice(3).map((d,i)=>`<a data-group="${d[3]}" href="${url(d[0])}"><small>${('0'+(i+4)).slice(-2)}</small><div class="listing">${d[4]?img(d[4],d[1]):''}<div><h3>${d[1]}</h3><p>${d[6]}</p></div></div><span>${tags[d[3]]}</span><small>${d[2]}</small><i>↗</i></a>`).join('')
+const stories=t([
+ '两只猫走进地下城，下一镜怎么接？',
+ '猫咪打字请假的那一秒，键盘成了笑点。',
+ '想买，又怕超支。我把这种纠结写成了猫咪表情包的创意简报。',
+ '同一段开箱素材，能拍出几种节日气氛？',
+ '挑选护肤达人时，我会先看评论里的人在问什么。',
+ '观众点开了商品，为什么还在问主播穿什么码？',
+ '一棵可以装饰的树，一间可以寄信的雪夜邮局。'
+],[
+ 'Two cats enter a dungeon. How do you match the next cut?',
+ 'The keyboard becomes the punchline when a cat calls in sick.',
+ 'A cat meme captures the hesitation between wanting something and staying on budget.',
+ 'How many holiday scenes can one unboxing inspire?',
+ 'When choosing skincare creators, I start with the questions under their posts.',
+ 'Shoppers clicked the item. Why were they still asking what size the host wore?',
+ 'Decorate a tree or send a letter from a snowy post office.'
+])
+const artFiles={ 'peepee-uncle':['pdf-8-0.jpeg','pdf-8-1.jpeg','pdf-8-2.jpeg'],happywan:['pdf-9-0.png'],christmas:['tree.jpg','snowmail.jpg'] }
+const icons={
+ facemoji:'M16 35h88v52H71L57 100V87H16z M28 50h7m10 0h7m10 0h7m10 0h8M28 61h7m10 0h7m10 0h7m10 0h8M44 73h31M83 18v10m-5-5h10',
+ wefire:'M22 81V38l27-15 26 15v43L49 96z M22 38l27 16 26-16M49 54v42M35 30l27 16M75 65h25V28m-12 12 12-12 12 12',
+ winona:'M57 93Q29 92 21 64Q45 58 57 80M57 94Q60 52 98 56Q96 85 57 94M58 76Q39 50 65 19Q87 47 58 76M58 52v51',
+ chc:'M15 22h73v51H50L30 91V73H15z M33 48h1m15 0h1m15 0h1M95 43h11v46H91v14L75 89H54'
+}
+const archive=jobs.slice(3).map((d,i)=>{
+ const frames=artFiles[d[0]]
+ const visual=frames?frames.map(x=>img(x,d[1])).join(''):`<svg viewBox="0 0 120 120" aria-hidden="true"><path d="${icons[d[0]]}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>`
+ return `<a data-group="${d[3]}" href="${url(d[0])}"><div class="plate ${d[0]}">${visual}</div><div class="description"><small>${tags[d[3]]}　/　${d[2]}</small><h3>${d[1]}</h3><p>${stories[i]}</p></div><i aria-hidden="true">↗</i></a>`
+}).join('')
 return `<div class="intro"><div><small>SELECTED WORK　 /　 2024–2026</small><h1>${t('AI 产品 × 用户洞察 × 内容创作','AI Products × User Insights × Content Creation')}</h1></div>
  <p>${t('我在纽约大学学应用心理学，辅修商业研究。做产品和内容时，我从访谈和数据里找线索，再用 AI 把想法做成能试用的原型、短片和图文。','I studied Applied Psychology at NYU with a minor in Business Studies. I use interviews and data to shape ideas, then work with AI to make prototypes, short films and illustrated stories.')}</p></div>
- <div class="grid" id="work">${featured}</div>`+research+part('<span id="archive">'+t('作品档案','Archive')+'</span>','<div class="filters">'+tags.map((x,i)=>'<button aria-pressed="'+(!i)+'" data-filter="'+i+'">'+x+'</button>').join('')+'</div><div class="cards">'+archive+'</div>')+
+ <div class="grid" id="work">${featured}</div>`+research+part('<span id="archive">'+t('作品档案','Archive')+'</span>','<div class="filters">'+tags.map((x,i)=>'<button aria-pressed="'+(!i)+'" data-filter="'+i+'" aria-label="'+x+'"><span>'+x+'</span><b>'+t(['全部','AI 创作','营销','研究','商业'],['All','AI','Marketing','Research','Brand'])[i]+'</b></button>').join('')+'</div><div class="cards">'+archive+'</div>')+
 part('<span id="about">'+t('关于我','About me')+'</span>',pair('<div><small>NYU STEINHARDT　 /　 2026.05</small><h3>B.S. Applied Psychology<br>Minor in Business Studies</h3>'+t('做直播复盘时，我会先翻观众的留言。有人点开了商品，迟迟没下单，问的却是主播穿了什么码。这样的细节会改变下一场直播先讲什么。<br><br>我想继续做用户研究和产品设计，尤其是给创作者用的 AI 工具。','After a live stream, I read the comments first. Some viewers clicked but hesitated over size, asking what the host wore. That changes what we explain first next time.<br><br>I want to keep working in user research and product design, especially on AI tools for creators.')+'</div>','<div class="facts">'+['2024.06　Botanee · '+t('消费者与达人分析','Consumer and creator analysis'),'2024.08　WeFIRE · '+t('英文内容','English content'),'2025　'+t('春季','Spring')+' · NYU QUEST','2025.09　Baidu USA · Facemoji','2026.07　CHC Fashion Group · TikTok Shop'].map(s=>'<div>'+s+'</div>').join('')+'</div>'))
 
 }
@@ -109,8 +137,8 @@ document.title=d[1]+' · Ren Ren'
 return '<div class="case"><div class="casehead"><div>'+meta(d)+'<h1>'+d[1]+'</h1></div><div><strong>'+d[5]+'</strong><p>'+d[6]+'</p></div></div>'+({workbench:job,'platform-zero':film,huanhuan:huan}[page]||(()=>other(page)))()+(notesByProject[page]?'<p class="afterword">'+notesByProject[page]+'</p>':'')+part(t('接着看','Up next'),'<a class="out" href="'+url(next[0])+'">'+next[1]+' →</a><a class="out" href="'+url()+'#archive">'+t('全部档案','Archive')+'</a>')+'</div>'
 }
 const nav=['work','research','archive','about'].map((x,i)=>'<a href="'+url()+'#'+x+'">'+t(['作品','研究','档案','关于我'][i],['Work','Research','Archive','About'][i])+'</a>').join('')
-document.body.innerHTML='<header><a href="'+url()+'">任仁 <span>Ren Ren</span></a><nav>'+nav+'<button id="lang">'+t('EN','中文')+'</button></nav></header><main>'+(page==='index'?home():detail(jobs.find(d=>d[0]===page)))+'</main><footer><a href="'+url()+'">↑ '+t('返回首页','Home')+'</a>REN REN　/　2026　·　'+'V2.5'+'</footer><dialog><button>'+t('关闭','Close')+' ×</button><img alt=""></dialog>'
-document.querySelector('#lang').onclick=()=>location.href=page+'.html'+(en?'':'?en')+location.hash
+document.body.innerHTML='<header><a href="'+url()+'">任仁 <span>Ren Ren</span></a><nav>'+nav+'<button id="lang">'+t('EN','中文')+'</button></nav></header><main>'+(page==='index'?home():detail(jobs.find(d=>d[0]===page)))+'</main><footer><a href="'+url()+'">↑ '+t('返回首页','Home')+'</a>REN REN　/　2026　·　'+'V2.6'+'</footer><dialog><button>'+t('关闭','Close')+' ×</button><img alt=""></dialog>'
+
 document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',x===b))
  document.querySelectorAll('[data-group]').forEach(x=>x.hidden=+b.dataset.filter>0&&x.dataset.group!==b.dataset.filter)
@@ -125,7 +153,7 @@ document.querySelectorAll('figure img').forEach(x=>{
  x.onclick=()=>{const big=dialog.querySelector('img');big.src=x.src;big.alt=x.alt;dialog.showModal()}
  x.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();x.click()}}
 })
-// V2.5 · all media stays in the local portfolio.
+// V2.6 · all media stays in the local portfolio.
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const one = (sel, root=document)=>root.querySelector(sel)
 const all = (sel, root=document)=>Array.from(root.querySelectorAll(sel))
@@ -148,8 +176,9 @@ function pointTo(tab,play=false){
   jelly.classList.add('bounce')
  }
 }
+let viewHash=location.hash
 function activeTab(){
- const current=tabs.find(a=>a.hash===location.hash)||tabs[0]
+ const current=tabs.find(a=>a.hash===viewHash)||tabs[0]
  tabs.forEach(a=>a===current?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
  pointTo(current)
 }
@@ -160,7 +189,49 @@ tabs.forEach(tab=>{
 })
 menu.addEventListener('pointerleave',activeTab)
 menu.addEventListener('focusout',()=>requestAnimationFrame(()=>{if(!menu.contains(document.activeElement))activeTab()}))
-addEventListener('hashchange',activeTab)
+const notice=document.createElement('div')
+notice.className='destination'
+notice.setAttribute('role','status')
+document.body.append(notice)
+let hideNotice
+if(page==='index'){
+ const destinations=tabs.map(tab=>one(tab.hash))
+ const labels=t(['精选作品','研究手记','作品档案','关于我'],['Selected work','Research notes','Archive','About me'])
+ function monitor(){
+  const bottom=innerHeight+scrollY>=document.documentElement.scrollHeight-3 && one('#archive').getBoundingClientRect().top<20
+  const visible=destinations.filter(node=>node.getBoundingClientRect().top<Math.min(230,innerHeight*.33))
+  const hash=bottom?'#about':'#'+(visible.at(-1)||destinations[0]).id
+  if(viewHash!==hash){viewHash=hash;activeTab()}
+ }
+ function showDestination(hash){
+  const i=tabs.findIndex(tab=>tab.hash===hash)
+  if(i<0)return
+  viewHash=hash
+  activeTab()
+  notice.textContent=labels[i]
+  notice.classList.add('visible')
+  clearTimeout(hideNotice)
+  hideNotice=setTimeout(()=>notice.classList.remove('visible'),1600)
+ }
+ tabs.forEach(tab=>tab.addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+  e.preventDefault()
+  if(location.hash!==tab.hash)history.pushState(null,'',tab.hash)
+  const target=one(tab.hash)
+  target.tabIndex=-1
+  target.focus({preventScroll:true})
+  target.scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'})
+  showDestination(tab.hash)
+ }))
+ addEventListener('scroll',monitor,{passive:true})
+ addEventListener('resize',monitor)
+ addEventListener('hashchange',()=>showDestination(location.hash))
+ if(location.hash)showDestination(location.hash)
+ else monitor()
+}
+addEventListener('scroll',()=>one('header').classList.toggle('pinned',scrollY>60),{passive:true})
+one('#lang').onclick=()=>location.href=page+'.html'+(en?'':'?en')+(page==='index'&&scrollY>150?viewHash:location.hash)
+
 new ResizeObserver(activeTab).observe(menu)
 document.fonts.ready.then(activeTab)
 activeTab()
@@ -172,7 +243,7 @@ function fade(node,dx=0){
 const reveals=new IntersectionObserver(entries=>{
  for(const e of entries)if(e.isIntersecting){fade(e.target);reveals.unobserve(e.target)}
 },{rootMargin:'0px 0px 36px 0px'})
-all('figure img,.listing img').forEach(el=>reveals.observe(el))
+all('figure img,.plate img').forEach(el=>reveals.observe(el))
 all('.piece').forEach(card=>{
  function ripple(e){
   if(reduced.matches)return
