@@ -290,3 +290,20 @@ body:has(#about) footer{margin:0;border:0}
  html:lang(en) nav a{min-width:0}
  .filters button{padding:0 5px}
 }
+
+/* V2.7 — small recruitment contact additions, existing navigation unchanged. */
+.intro-summary{min-width:0}
+.intro-summary p{margin-bottom:0}
+.contact-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.contact-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:24px;border:1px solid #24594b66;color:#184b3c;text-decoration:none;font-size:14px;line-height:1.25}
+.contact-link:first-child{background:#1b4c3e;color:#fff;border-color:#1b4c3e}
+.contact-link:hover{border-color:#123d33;box-shadow:0 2px 8px #143c3520}
+.contact-link:focus-visible,.contact-address:focus-visible,.footer-contact:focus-visible{outline:2px solid #bb8855;outline-offset:3px}
+.contact-panel{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:38px;padding-top:28px;border-top:1px solid #ffffff40}
+.contact-panel h3{margin:8px 0}
+.contact-panel .contact-address{color:#f8f6ec;text-decoration:underline;text-underline-offset:4px;font-size:17px;overflow-wrap:anywhere}
+.contact-panel .contact-actions{margin-top:0}
+.contact-panel .contact-link{color:#fff;border-color:#ffffff75}
+.contact-panel .contact-link:first-child{background:#eff3e8;color:#143d35;border-color:#eff3e8}
+.footer-contact{color:inherit;text-underline-offset:3px;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:730px){.contact-actions{gap:8px;margin-top:12px}.contact-panel{margin-top:26px;padding-top:20px;gap:16px}.contact-panel .contact-address{font-size:16px}footer{flex-wrap:wrap;gap:10px}}

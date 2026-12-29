@@ -36,6 +36,11 @@ const meta=d=>'<small>'+tags[d[3]]+'　/　'+d[2]+'</small>'
 const research=part('<span id="research">' + t('研究手记','Research notes') + '</span>',pair(
 '<article><small>NYU　/　2025.11　 ·　'+t('个人民族志','Individual ethnography')+'</small><h3>Most American in China, Most Chinese in America</h3><p>'+t('我原以为说得流利，就会感到归属。两场短观察里，参与者在英语组更主动。一次半结构访谈却把“开口容易”和“感到被理解”分开了。','I expected fluency to imply belonging. Across two brief observations the participant spoke up more in English. One semi-structured interview separated ease of speaking from feeling understood.')+'</p><details><summary>'+t('观察与访谈怎样互相校正？','How did the interview change my reading?')+'</summary>'+t('我对照发起对话的行为和受访者对共同文化经历的解释，重新审视自己的预设。样本仅一人，且事先相识，不能推及群体。做用户访谈时，我也会追问沉默和参与背后的感受。','I compared who initiated conversation with the role of shared cultural experience in the interview. One prior acquaintance limits generalization. In user research I now ask what participation or silence felt like.')+'</details></article>',
 '<article><small>NYU　/　2025.05.05　 ·　'+t('团队课程研究','Team coursework')+'</small><h3>Creative Self-Efficacy, Mental Health, & Resilience in College Students</h3><p>'+t('大学生的创造性自我效能、心理健康与韧性如何关联？Research Methods II 团队项目使用 SPSS 分析变量关系。','How are creative self-efficacy, mental health and resilience related in college students? Our Research Methods II team used SPSS to examine associations.')+'</p><details><summary>'+t('我的方法反思 · 回归与中介','My methods note · Regression and mediation')+'</summary>'+t('团队的回归分析中，有一条路径未达到统计显著。仅凭这一点无法排除间接效应。我建议用 bootstrap 置信区间评估间接效应。这是复核建议，尚无重算结论。','One regression path in our analysis was nonsignificant. That alone cannot rule out an indirect effect. I would estimate a bootstrap confidence interval for that effect. This is a proposed check, not a reanalysis.')+'</details></article>'))
+
+const contactEmail='rr4165@nyu.edu'
+const mailLink=(label,subject='')=>'<a class="contact-link" href="mailto:'+contactEmail+(subject?'?subject='+encodeURIComponent(subject):'')+'">'+label+'</a>'
+const contactActions=()=>'<div class="contact-actions">'+mailLink(t('联系我','Contact me'))+mailLink(t('索取简历','Request résumé'),t('任仁｜简历索取','Ren Ren | Résumé request'))+'</div>'
+
 function home(){
 const names=t(['AI 求职工具','动画短片 · 14 秒','心理学专栏'],['AI job search prototype','Animated teaser · 14s','Psychology series · Week 4'])
 const art=[
@@ -78,7 +83,7 @@ const archive=jobs.slice(3).map((d,i)=>{
  return `<a data-group="${d[3]}" href="${url(d[0])}"><div class="plate ${d[0]}">${visual}</div><div class="description"><small>${tags[d[3]]}　/　${d[2]}</small><h3>${d[1]}</h3><p>${stories[i]}</p></div><i aria-hidden="true">↗</i></a>`
 }).join('')
 return `<div class="intro"><div><small>SELECTED WORK　 /　 2024–2026</small><h1>${t('AI 产品 × 用户洞察 × 内容创作','AI Products × User Insights × Content Creation')}</h1></div>
- <p>${t('我在纽约大学学应用心理学，辅修商业研究。做产品和内容时，我从访谈和数据里找线索，再用 AI 把想法做成能试用的原型、短片和图文。','I studied Applied Psychology at NYU with a minor in Business Studies. I use interviews and data to shape ideas, then work with AI to make prototypes, short films and illustrated stories.')}</p></div>
+ <div class="intro-summary"><p>${t('我在纽约大学学应用心理学，辅修商业研究。做产品和内容时，我从访谈和数据里找线索，再用 AI 把想法做成能试用的原型、短片和图文。','I studied Applied Psychology at NYU with a minor in Business Studies. I use interviews and data to shape ideas, then work with AI to make prototypes, short films and illustrated stories.')}</p>${contactActions()}</div></div>
  <div class="grid" id="work">${featured}</div>`+research+part('<span id="archive">'+t('作品档案','Archive')+'</span>','<div class="filters">'+tags.map((x,i)=>'<button aria-pressed="'+(!i)+'" data-filter="'+i+'" aria-label="'+x+'"><span>'+x+'</span><b>'+t(['全部','AI 创作','营销','研究','商业'],['All','AI','Marketing','Research','Brand'])[i]+'</b></button>').join('')+'</div><div class="cards">'+archive+'</div>')+
 part('<span id="about">'+t('关于我','About me')+'</span>',pair('<div><small>NYU STEINHARDT　 /　 2026.05</small><h3>B.S. Applied Psychology<br>Minor in Business Studies</h3>'+t('做直播复盘时，我会先翻观众的留言。有人点开了商品，迟迟没下单，问的却是主播穿了什么码。这样的细节会改变下一场直播先讲什么。<br><br>我想继续做用户研究和产品设计，尤其是给创作者用的 AI 工具。','After a live stream, I read the comments first. Some viewers clicked but hesitated over size, asking what the host wore. That changes what we explain first next time.<br><br>I want to keep working in user research and product design, especially on AI tools for creators.')+'</div>','<div class="facts">'+['2024.06　Botanee · '+t('消费者与达人分析','Consumer and creator analysis'),'2024.08　WeFIRE · '+t('英文内容','English content'),'2025　'+t('春季','Spring')+' · NYU QUEST','2025.09　Baidu USA · Facemoji','2026.07　CHC Fashion Group · TikTok Shop'].map(s=>'<div>'+s+'</div>').join('')+'</div>'))
 
@@ -137,7 +142,13 @@ document.title=d[1]+' · Ren Ren'
 return '<div class="case"><div class="casehead"><div>'+meta(d)+'<h1>'+d[1]+'</h1></div><div><strong>'+d[5]+'</strong><p>'+d[6]+'</p></div></div>'+({workbench:job,'platform-zero':film,huanhuan:huan}[page]||(()=>other(page)))()+(notesByProject[page]?'<p class="afterword">'+notesByProject[page]+'</p>':'')+part(t('接着看','Up next'),'<a class="out" href="'+url(next[0])+'">'+next[1]+' →</a><a class="out" href="'+url()+'#archive">'+t('全部档案','Archive')+'</a>')+'</div>'
 }
 const nav=['work','research','archive','about'].map((x,i)=>'<a href="'+url()+'#'+x+'">'+t(['作品','研究','档案','关于我'][i],['Work','Research','Archive','About'][i])+'</a>').join('')
-document.body.innerHTML='<header><a href="'+url()+'">任仁 <span>Ren Ren</span></a><nav>'+nav+'<button id="lang">'+t('EN','中文')+'</button></nav></header><main>'+(page==='index'?home():detail(jobs.find(d=>d[0]===page)))+'</main><footer><a href="'+url()+'">↑ '+t('返回首页','Home')+'</a>REN REN　/　2026　·　'+'V2.6'+'</footer><dialog><button>'+t('关闭','Close')+' ×</button><img alt=""></dialog>'
+document.body.innerHTML='<header><a href="'+url()+'">任仁 <span>Ren Ren</span></a><nav>'+nav+'<button id="lang">'+t('EN','中文')+'</button></nav></header><main>'+(page==='index'?home():detail(jobs.find(d=>d[0]===page)))+'</main><footer><a href="'+url()+'">↑ '+t('返回首页','Home')+'</a>REN REN　/　2026　·　'+'V2.7'+'</footer><dialog><button>'+t('关闭','Close')+' ×</button><img alt=""></dialog>'
+
+if(page==='index'){
+ const about=document.querySelector('section:has(#about)')
+ if(about)about.insertAdjacentHTML('beforeend','<div class="contact-panel"><div><small>'+t('招聘联系','RECRUITMENT CONTACT')+'</small><h3>'+t('联系任仁','Contact Ren')+'</h3><a class="contact-address" href="mailto:'+contactEmail+'">'+contactEmail+'</a></div>'+contactActions()+'</div>')
+}
+document.querySelector('footer').insertAdjacentHTML('beforeend','<a class="footer-contact" href="mailto:'+contactEmail+'">'+t('招聘联系','Contact')+' ↗</a>')
 
 document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',x===b))
@@ -153,7 +164,7 @@ document.querySelectorAll('figure img').forEach(x=>{
  x.onclick=()=>{const big=dialog.querySelector('img');big.src=x.src;big.alt=x.alt;dialog.showModal()}
  x.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();x.click()}}
 })
-// V2.6 · all media stays in the local portfolio.
+// V2.7 · all media stays in the local portfolio.
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const one = (sel, root=document)=>root.querySelector(sel)
 const all = (sel, root=document)=>Array.from(root.querySelectorAll(sel))
